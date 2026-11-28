@@ -1,36 +1,60 @@
 # Personal Development Tracker
 
-A small command-line app for logging and managing personal development activities — learning goals, projects, and practice habits — along with quick progress and category summaries.
+A Python command-line application for recording, organising, and tracking personal development activities, including learning goals, projects, and practice sessions.
 
-Built as a learning project, so the code favors readability over cleverness.
+The application uses object-oriented programming and JSON file storage to manage activities and preserve data between sessions.
 
 ## Features
 
-- Add an activity (title, category, description, date, status)
-- View all logged activities
-- Search by keyword across title, category, and description
-- Update a single field of an activity (title, category, description, date, or status)
-- Delete an activity (with confirmation)
-- Progress summary (counts by status: Completed, In Progress, Not Started)
-- Category summary (counts by category: Learning, Project, Practice)
+- **Add activities:** Record a title, category, description, date, and status.
+- **View activities:** Display all recorded activities.
+- **Search activities:** Find activities using keywords across their titles, categories, and descriptions.
+- **Update activities:** Modify an existing activity's information.
+- **Delete activities:** Remove activities with confirmation.
+- **Progress summary:** View activity counts grouped by status.
+- **Category summary:** View activity counts grouped by category.
+- **Persistent storage:** Automatically save changes to a JSON file and reload them when the application starts.
+- **Data validation:** Validate loaded records, including field types, required values, categories, statuses, dates, and duplicate IDs.
+- **File error handling:** Handle missing files, malformed JSON, and file-writing errors.
 
-Categories are `Learning`, `Project`, and `Practice`. Statuses are `Not Started`, `In Progress`, and `Completed`; newly added activities start as `Not Started`. Dates must use the `YYYY-MM-DD` format.
+## Technologies
+
+- Python 3
+- JSON
+- Object-oriented programming
+- Python standard library
+
+No third-party dependencies are required.
 
 ## Requirements
 
-- Python 3.8+
+- Python 3.8 or newer.
 
-No third-party dependencies.
+## Getting Started
 
-## Usage
+### 1. Clone the repository
 
 ```bash
-python main.py
+git clone https://github.com/Spectrand11/development-tracker.git
 ```
 
-You'll get a numbered menu:
+### 2. Navigate into the project directory
 
+```bash
+cd development-tracker
 ```
+
+### 3. Run the application
+
+```bash
+python3 main.py
+```
+
+The application will display a numbered menu. Select an option and follow the prompts.
+
+## Menu
+
+```text
 =============================
 PERSONAL DEVELOPMENT TRACKER
 =============================
@@ -44,24 +68,62 @@ PERSONAL DEVELOPMENT TRACKER
 8. Exit
 ```
 
-Enter a number, then follow the prompts.
+## Activity Information
 
-## Project structure
+Each activity contains:
 
-```
+| Field | Description |
+|---|---|
+| ID | Unique identifier assigned to the activity |
+| Title | Name of the activity |
+| Category | Learning, Project, or Practice |
+| Description | Details about the activity |
+| Date | Activity date in YYYY-MM-DD format |
+| Status | Not Started, In Progress, or Completed |
+
+New activities are assigned the `Not Started` status by default.
+
+## Data Persistence
+
+Activities are stored in `activities.json` inside the project directory.
+
+The application:
+- Loads previously saved activities when it starts.
+- Saves changes after adding, updating, or deleting activities.
+- Creates the data file when it does not already exist and a save occurs.
+- Validates loaded records before converting them into `Activity` objects.
+- Detects malformed JSON and invalid or duplicate records.
+
+If the data file contains malformed or invalid records, the application reports an error instead of silently treating the data as an empty list.
+
+## Project Structure
+
+```text
 development_tracker/
-├── main.py         # CLI entry point, menu loop and input validation
-├── tracker.py      # Tracker class: add/view/search/update/delete/summaries
-├── activity.py     # Activity model
-├── storage.py      # Persistence layer (placeholder)
-├── activities.json # Local data file (placeholder, git-ignored)
-├── .gitignore
-└── README.md
+├── main.py          # Application entry point and CLI menu
+├── activity.py      # Activity class and data model
+├── tracker.py       # Activity management and summary operations
+├── storage.py       # JSON serialization, loading, saving, and validation
+├── activities.json  # Persistent activity data
+├── .gitignore       # Files and directories excluded from Git
+└── README.md         # Project documentation
 ```
 
-`tracker.track` is a module-level singleton, which is what `main.py` drives.
+## Limitations
 
-## Status and limitations
+- The application runs entirely in the command line.
+- Data is stored locally in a JSON file.
+- There is no database, authentication, or multi-user support.
+- The application does not synchronise data across devices.
 
-- **Data is in-memory only.** Activities are lost when the program exits — `storage.py` and `activities.json` are placeholders for future persistence.
-- No tests yet.
+## Project Purpose
+
+This project was built to strengthen practical Python skills, particularly:
+
+- Object-oriented programming.
+- Functions, modules, and code organisation.
+- Lists, dictionaries, and sets.
+- File handling and JSON serialization.
+- Input validation and exception handling.
+- Data persistence.
+- Git and GitHub workflows.

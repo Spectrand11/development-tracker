@@ -1,5 +1,9 @@
 from activity import Activity
 import json
+from pathlib import Path
+from datetime import datetime
+
+DATA_FILE = Path(__file__).with_name("activities.json")
 def activity_to_dict(activity):
     mod_activity = {}
     mod_activity["id"] = activity.id
@@ -12,26 +16,57 @@ def activity_to_dict(activity):
     return mod_activity
 
 def dict_to_activity(data):
+    if type(data["id"]) is not int or data["id"] <= 0 or type(data["title"]) is not str or type(data["category"]) is not str or type(data["description"]) is not str or type(data["date"]) is not str or type(data["status"]) is not str:
+        return None
+    if data["title"].strip() == "" or data["category"].strip() == "" or data["description"].strip() == "" or data["date"].strip() == "" or data["status"].strip() == "":
+        return None
+    if data["category"] != "learning" and data["category"] != "practice" and data["category"] != "project":
+        return None
+    if data["status"] != "Not Started" and data["status"] != "In Progress" and data["status"] != "Completed":
+        return None
+    try:
+        datetime.strptime(data["date"], "%Y-%m-%d")
+    except ValueError:
+        return None
     the_activity = Activity(data["id"],data["title"],data["category"],data["description"],data["date"],data["status"])
+    
     return the_activity
 
 def save_activities(activities):
-    data = []
-    for activity in activities:
-        new_activity = activity_to_dict(activity)
-        data.append(new_activity)
-    with open("activities.json","w") as file:
-        json.dump(data,file, indent=4)
+    try:
+       data = []
+       for activity in activities:
+           new_activity = activity_to_dict(activity)
+           data.append(new_activity)
+       with open(DATA_FILE,"w") as file:
+           json.dump(data,file, indent=4)   
+       return True
+    except OSError:
+        return False
     
         
 def load_activities():
     try:
-        with open("activities.json","r") as file:
+        existing_id = set()
+        with open(DATA_FILE,"r") as file:
             activities_dict =json.load(file)
             new_acts = []
             for activity in activities_dict:
                 new_act = dict_to_activity(activity)
-                new_acts.append(new_act)
+                if new_act == None:
+                    return None
+                if activity["id"] in existing_id:
+                   return None
+                else:
+                    existing_id.add(activity["id"])
+                    new_acts.append(new_act)
         return new_acts
+    except TypeError:
+        return None
+    except KeyError:
+        return None
     except FileNotFoundError:
         return []
+    except json.JSONDecodeError:
+        return None
+    

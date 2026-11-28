@@ -10,8 +10,6 @@ env/
 ENV/
 
 # Runtime data (keep local, don't commit)
-activities.json
-data.json
 *.sqlite3
 *.db
 

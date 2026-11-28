@@ -1,4 +1,5 @@
 import storage
+import sys
 
 class Tracker:
     def __init__(self):
@@ -89,3 +90,6 @@ class Tracker:
             
 track = Tracker()
 track.all_activities = storage.load_activities()
+if track.all_activities == None:
+    print("Malformed JSON record!!")
+    sys.exit()

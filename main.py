@@ -3,6 +3,7 @@ import tracker
 import storage
 from datetime import datetime
 
+
 print("=============================")
 print("PERSONAL DEVELOPMENT TRACKER")
 print("=============================")
@@ -18,9 +19,14 @@ print(f"1, Add an activity\n"
 id = 1
 
 for act in tracker.track.all_activities:
-    if act.id > id:
+    if act.id >= id:
         id = act.id+1
-
+        
+def save_changes():
+    if storage.save_activities(tracker.track.all_activities):
+        print("Changes saved successfully!")
+    else:
+        print("ERROR: Could not save changes to file!")
 while True:  
     try:
         option = int(input("Select an option(1-8): "))
@@ -70,7 +76,7 @@ while True:
         id += 1
         the_activity = activity.Activity(unique_id,title,category,description,date,status)
         print(tracker.track.add_activity(the_activity))
-        storage.save_activities(tracker.track.all_activities)
+        save_changes()
     elif option == 2:
         all_activities = tracker.track.view_activities()
         if all_activities == []:
@@ -197,7 +203,7 @@ while True:
             else:
                 print("Choose 1, 2 or 3!!")  
                 continue
-        storage.save_activities(tracker.track.all_activities)
+        save_changes()
     elif option == 5:
         try:
             delete_id = int(input("Enter the id of the activity you want to delete: "))
@@ -215,7 +221,7 @@ while True:
                 continue
             else:
                 print(tracker.track.delete_activity(delete_id))
-                storage.save_activities(tracker.track.all_activities)
+                save_changes()
                 
         except ValueError:
             print("Enter 1 if yes or 2 if no")

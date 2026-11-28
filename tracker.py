@@ -1,3 +1,5 @@
+import storage
+
 class Tracker:
     def __init__(self):
         self.all_activities = []
@@ -86,3 +88,4 @@ class Tracker:
             
             
 track = Tracker()
+track.all_activities = storage.load_activities()

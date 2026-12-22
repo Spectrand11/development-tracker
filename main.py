@@ -2,7 +2,7 @@ import activity
 import tracker
 import storage
 from datetime import datetime
-
+import sys
 
 print("=============================")
 print("PERSONAL DEVELOPMENT TRACKER")
@@ -16,14 +16,20 @@ print(f"1, Add an activity\n"
           f"7. Category summary\n"
           f"8. Exit"
          ) 
-id = 1
+track = tracker.Tracker()
 
-for act in tracker.track.all_activities:
-    if act.id >= id:
-        id = act.id+1
+track.all_activities = storage.load_activities()
+if track.all_activities is None:
+    print("Malformed JSON record!!")
+    sys.exit()
+next_id = 1
+
+for act in track.all_activities:
+    if act.id >= next_id:
+        next_id = act.id+1
         
 def save_changes():
-    if storage.save_activities(tracker.track.all_activities):
+    if storage.save_activities(track.all_activities):
         print("Changes saved successfully!")
     else:
         print("ERROR: Could not save changes to file!")
@@ -37,7 +43,7 @@ while True:
         print("Enter a valid option(1-8)!!")
         continue
     if option == 1:
-        unique_id = id
+        unique_id = next_id
         title = input("Enter it's title: ")
         title = title.strip().lower()
         if title == "":
@@ -73,12 +79,12 @@ while True:
             print("Enter a valid date in format YYYY-MM-DD")
             continue      
         status = "Not Started"
-        id += 1
+        next_id += 1
         the_activity = activity.Activity(unique_id,title,category,description,date,status)
-        print(tracker.track.add_activity(the_activity))
+        print(track.add_activity(the_activity))
         save_changes()
     elif option == 2:
-        all_activities = tracker.track.view_activities()
+        all_activities = track.view_activities()
         if all_activities == []:
             print("Activities haven't been loogged yet!!")
         else:
@@ -96,7 +102,7 @@ while True:
         if search_word == "":
             print("Enter a valid search keyword!!")
             continue
-        found_activity = tracker.track.search_activity(search_word)
+        found_activity = track.search_activity(search_word)
         if found_activity == []:
             print("No matching activity was found, view all activities and try again!!")
         else:
@@ -114,7 +120,7 @@ while True:
         except ValueError:
             print("Enter a valid id!!")                    
             continue
-        found = tracker.track.current(update_id)
+        found = track.current(update_id)
         if found is None:
             print("No matching activity was found, view all activities and try again!!")
             continue
@@ -150,7 +156,7 @@ while True:
             if new_title == "":
                 print("Enter a valid title!!")
                 continue
-            print(tracker.track.update_activity(id=update_id,update=new_title,num=1))
+            print(track.update_activity(id=update_id,update=new_title,num=1))
         elif field_no == 2:
             try:
                 category_inp = int(input("Enter 1 if category is learning, 2 if it's a project, 3 if it's Practice: "))
@@ -167,14 +173,14 @@ while True:
             elif category_inp == 3:
                 new_category = "Practice"
             new_category = new_category.strip().lower()
-            print(tracker.track.update_activity(id=update_id,update=new_category.strip().lower(),num=2))
+            print(track.update_activity(id=update_id,update=new_category.strip().lower(),num=2))
         elif field_no == 3:
             new_desc = input("Enter the new description: ")
             new_desc = new_desc.strip().lower()
             if new_desc == "":
                 print("Enter a valid description!!")
                 continue
-            print(tracker.track.update_activity(id=update_id,update=new_desc,num=3))
+            print(track.update_activity(id=update_id,update=new_desc,num=3))
         elif field_no == 4:
             new_parse = input("Enter the new date in format YYYY-MM-DD: ")
             try:
@@ -183,7 +189,7 @@ while True:
             except ValueError:
                 print("Enter a valid date in format YYYY-MM-DD")
                 continue 
-            print(tracker.track.update_activity(id=update_id,update=new_date,num=4))
+            print(track.update_activity(id=update_id,update=new_date,num=4))
         elif field_no == 5:
             print("Select new status: \n"
                     f"1. Not Started\n"
@@ -195,11 +201,11 @@ while True:
                 print("Choose 1, 2 or 3!!")
                 continue
             if new_status == 1:
-                print(tracker.track.update_activity(id=update_id,update="Not Started",num=5))
+                print(track.update_activity(id=update_id,update="Not Started",num=5))
             elif new_status == 2:
-                print(tracker.track.update_activity(id=update_id,update="In Progress",num=5))
+                print(track.update_activity(id=update_id,update="In Progress",num=5))
             elif new_status == 3:
-                print(tracker.track.update_activity(id=update_id,update="Completed",num=5))
+                print(track.update_activity(id=update_id,update="Completed",num=5))
             else:
                 print("Choose 1, 2 or 3!!")  
                 continue
@@ -220,7 +226,7 @@ while True:
             elif decision == 2:
                 continue
             else:
-                print(tracker.track.delete_activity(delete_id))
+                print(track.delete_activity(delete_id))
                 save_changes()
                 
         except ValueError:
@@ -229,13 +235,13 @@ while True:
     elif option == 6:
         all = 0
         count = 0
-        total = tracker.track.all_activities
+        total = track.all_activities
         if total == []:
             all = 0
         else:
             for item in total:
                 count+=1
-        completed, inprogress, notstarted = tracker.track.progress_sum()
+        completed, inprogress, notstarted = track.progress_sum()
         print("========PROGRESS SUMMARY========")
         print(f"Total activities: {count}\n"
               
@@ -243,7 +249,7 @@ while True:
               f"In Progress: {inprogress}\n"
               f"Not Started: {notstarted}")
     elif option == 7:
-        learning, project, practice = tracker.track.category_sum()
+        learning, project, practice = track.category_sum()
         
         print("========CATEGORY SUMMARY========")
         print(f"1. Learning: {learning}\n"

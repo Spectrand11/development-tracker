@@ -1,42 +1,18 @@
 [
     {
         "id": 1,
-        "title": "ff",
-        "category": "practice",
-        "description": "ff",
-        "date": "2008-5-6",
-        "status": "Not Started"
+        "title": "Learn Python",
+        "category": "learning",
+        "description": "Study intermediate Python concepts",
+        "date": "2026-12-22",
+        "status": "In Progress"
     },
     {
         "id": 2,
-        "title": "ff",
+        "title": "Build a CLI project",
         "category": "project",
-        "description": "d",
-        "date": "2006-4-5",
-        "status": "Not Started"
-    },
-    {
-        "id": 3,
-        "title": "gg",
-        "category": "practice",
-        "description": "ff",
-        "date": "2009-7-8",
-        "status": "Not Started"
-    },
-    {
-        "id": 4,
-        "title": "ff",
-        "category": "project",
-        "description": "ff",
-        "date": "2015-4-3",
-        "status": "Not Started"
-    },
-    {
-        "id": 5,
-        "title": "ff",
-        "category": "project",
-        "description": "ff",
-        "date": "2008-7-8",
+        "description": "Build a command-line development tracker",
+        "date": "2026-12-23",
         "status": "Not Started"
     }
 ]

@@ -6,7 +6,7 @@ import os
 
 DATA_FILE = Path(__file__).with_name("activities.json")
 TEMP_FILE = DATA_FILE.with_name("activities.tmp")
-def activity_to_dict(activity):
+def activity_to_dict(activity: Activity) -> dict : 
     mod_activity = {}
     mod_activity["id"] = activity.id
     mod_activity["title"] = activity.title
@@ -17,7 +17,7 @@ def activity_to_dict(activity):
     
     return mod_activity
 
-def dict_to_activity(data):
+def dict_to_activity(data: object)-> Activity | None:
     if not isinstance(data,dict):
         return None
     
@@ -31,9 +31,9 @@ def dict_to_activity(data):
         return None
     if data["title"].strip() == "" or data["category"].strip() == "" or data["description"].strip() == "" or data["date"].strip() == "" or data["status"].strip() == "":
         return None
-    if data["category"] != "learning" and data["category"] != "practice" and data["category"] != "project":
+    if data["category"] not in {"learning", "practice", "project"}:
         return None
-    if data["status"] != "Not Started" and data["status"] != "In Progress" and data["status"] != "Completed":
+    if data["status"] not in {"Not Started", "In Progress", "Completed"} :
         return None
     try:
         datetime.strptime(data["date"], "%Y-%m-%d")
@@ -43,7 +43,7 @@ def dict_to_activity(data):
     
     return the_activity
 
-def save_activities(activities):
+def save_activities(activities: list[Activity])-> bool:
     try:
        data = []
        for activity in activities:
@@ -58,7 +58,7 @@ def save_activities(activities):
         return False
     
         
-def load_activities():
+def load_activities()->list[Activity] | None:
     try:
         existing_id = set()
         with open(DATA_FILE,"r") as file:
@@ -68,7 +68,7 @@ def load_activities():
             new_acts = []
             for activity in activities_dict:
                 new_act = dict_to_activity(activity)
-                if new_act == None:
+                if new_act is None:
                     return None
                 if activity["id"] in existing_id:
                    return None

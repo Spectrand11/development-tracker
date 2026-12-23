@@ -18,10 +18,12 @@ print(f"1, Add an activity\n"
          ) 
 track = tracker.Tracker()
 
-track.all_activities = storage.load_activities()
-if track.all_activities is None:
+loaded_activities = storage.load_activities()
+if loaded_activities is None:
     print("Malformed JSON record!!")
     sys.exit()
+
+track.all_activities = loaded_activities
 next_id = 1
 
 for act in track.all_activities:
@@ -233,14 +235,9 @@ while True:
             print("Enter 1 if yes or 2 if no")
             continue
     elif option == 6:
-        all = 0
-        count = 0
-        total = track.all_activities
-        if total == []:
-            all = 0
-        else:
-            for item in total:
-                count+=1
+        count = len(track.all_activities)
+    
+      
         completed, inprogress, notstarted = track.progress_sum()
         print("========PROGRESS SUMMARY========")
         print(f"Total activities: {count}\n"

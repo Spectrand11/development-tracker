@@ -1,5 +1,5 @@
 class Activity:
-    def __init__(self,id,title,category,description,date,status):
+    def __init__(self,id:int,title:str,category:str,description:str,date:str,status:str) -> None:
         self.id = id
         self.title = title
         self.category = category

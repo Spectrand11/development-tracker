@@ -8,11 +8,11 @@
         "status": "In Progress"
     },
     {
-        "id": 2,
-        "title": "Build a CLI project",
-        "category": "project",
-        "description": "Build a command-line development tracker",
-        "date": "2026-12-23",
+        "id": 3,
+        "title": "dsa",
+        "category": "learning",
+        "description": "gaining pattern recognition on core dsa families",
+        "date": "2026-12-20",
         "status": "Not Started"
     }
 ]
